@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+    body {
+        background-color: #fdfcf0;
+        overflow: hidden;
+    }
+}
+
+@keyframes smoke-random {
+  0% {
+    transform: translate(var(--x-start), var(--y-start)) scale(0.1);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  20% {
+    opacity: var(--max-opacity);
+    filter: blur(25px);
+  }
+  100% {
+    transform: translate(var(--x-end), var(--y-end)) scale(5);
+    opacity: 0;
+    filter: blur(110px);
+  }
+}
+
+.animate-smoke-random {
+  /* CHANGE: Using 'screen' ensures colors don't turn dark when they overlap */
+  mix-blend-mode: screen; 
+  animation: smoke-random var(--duration) cubic-bezier(0.1, 0.7, 1, 0.1) forwards;
+  /* Optimization for mobile GPU */
+  will-change: transform, opacity;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
